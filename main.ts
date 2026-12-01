@@ -17,8 +17,14 @@ import { buildDossier } from './vendor/makefun-game.ts';
 const repoRoot = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 
-// Start from a clean output directory so a stale file can never leak in.
-rmSync(outDir, { recursive: true, force: true });
+// Start from a clean output directory: clear only the entries inside it.
+// The output directory itself is a mount point in the grader and must never
+// be removed, renamed or recreated — only its contents may go.
+if (existsSync(outDir)) {
+  for (const entry of readdirSync(outDir)) {
+    rmSync(join(outDir, entry), { recursive: true, force: true });
+  }
+}
 mkdirSync(outDir, { recursive: true });
 
 // The game and its screenshots, copied whole: nothing is generated here,
@@ -45,6 +51,7 @@ const dossier = buildDossier(outDir, {
   screenshots: { max: 4, max_bytes: 262144 },
   game_max_files: 993,
   game_max_bytes: 50331648,
+  game_path_max_bytes: 1000,
 });
 writeFileSync(join(outDir, 'dossier.json'), dossier);
 console.log(`dossier.json written: ${dossier.length} bytes`);
