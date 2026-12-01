@@ -1,0 +1,33 @@
+/* EMBER RUSH — page chrome. The game itself is drawn on the canvas; this
+   file only centres it on a dark page and styles the one hint line. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #05060f;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#game {
+  display: block;
+  max-width: 100vw;
+  max-height: calc(100vh - 28px);
+  cursor: crosshair;
+}
+
+#hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(244, 246, 255, 0.45);
+  user-select: none;
+}
